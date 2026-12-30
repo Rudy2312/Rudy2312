@@ -108,16 +108,14 @@
       ]
     },
     {
-      "name": "Suraksha AI",
-      "url": "https://github.com/Rudy2312/Suraksha-AI-",
-      "description": "A React-based cyber-awareness and senior-safety dashboard prototype featuring scam detection, digital safety education, wellbeing tools, family monitoring, and simulated cybercrime response.&#x20;
-
-Pasted text(3).txt
-","language": "JavaScript",
+      "name": "Suraksha+",
+      "url": "https://github.com/Rudy2312/Suraksha-",
+      "description": "A React-based cyber-awareness and senior-safety dashboard prototype featuring scam detection, digital safety education, wellbeing tools, family monitoring, and simulated cybercrime response.",
+      "language": "JavaScript",
       "tags": [
         "React",
-        "GSAP",
-        "Suraksha"
+        "Cyber Awareness",
+        "Senior Safety"
       ]
     },
     {

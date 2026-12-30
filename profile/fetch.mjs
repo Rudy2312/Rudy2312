@@ -73,12 +73,26 @@ async function graphqlRequest(token, query, variables) {
     body: JSON.stringify({ query, variables })
   });
 
+  const rawText = await response.text();
   if (!response.ok) {
-    const text = await response.text();
-    throw new Error(`GitHub API HTTP ${response.status}: ${text}`);
+    throw new Error(`GitHub API HTTP ${response.status}: ${rawText}`);
   }
 
-  const json = await response.json();
+  let json;
+  try {
+    json = JSON.parse(rawText);
+  } catch (err) {
+    const posMatch = err.message.match(/position (\d+)/);
+    const pos = posMatch ? Number(posMatch[1]) : 0;
+    const start = Math.max(0, pos - 80);
+    const end = Math.min(rawText.length, pos + 80);
+    const snippet = rawText
+      .slice(start, end)
+      .replace(/[\x00-\x1F\x7F]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
+    throw new Error(
+      `Failed to parse GitHub GraphQL JSON (${err.message}). HTTP ${response.status}, Content-Type: ${response.headers.get("content-type") || "unknown"}. Context near error: ${snippet}`
+    );
+  }
   if (json.errors && json.errors.length > 0) {
     const messages = json.errors.map((err) => err.message).join("; ");
     throw new Error(`GitHub GraphQL error: ${messages}`);

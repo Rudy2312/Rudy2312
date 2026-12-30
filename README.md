@@ -49,10 +49,10 @@
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-0-light.svg" />
   <img alt="Roshani" src="profile/cards/project-0-light.svg" width="49%" />
 </picture></a>
-  <a href="https://github.com/Rudy2312/Portfolio"><picture>
+  <a href="https://github.com/Rudy2312/Suraksha-"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg" />
-  <img alt="Portfolio" src="profile/cards/project-1-light.svg" width="49%" />
+  <img alt="Suraksha+" src="profile/cards/project-1-light.svg" width="49%" />
 </picture></a>
 </p>
 
