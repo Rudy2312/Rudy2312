@@ -246,12 +246,11 @@ async function processAvatarGrid(avatarPath) {
 }
 
 function getSevenShades(theme, isDark) {
-  // 5 base squares + 2 intermediate shades
   const s = theme.squares;
   if (isDark) {
-    return [s[0], "#3D0E10", s[1], s[2], "#C11319", s[3], s[4]];
+    return [s[0], s[0], s[1], s[2], s[2], s[3], s[4]];
   }
-  return [s[4], "#BD0F15", s[3], s[2], "#F4A8A0", s[1], s[0]];
+  return [s[4], s[4], s[3], s[2], s[2], s[1], s[0]];
 }
 
 async function renderHeaderCard(config, theme, isDark, avatarGrid, fontBuffer) {
@@ -716,11 +715,35 @@ async function renderFooterCard(theme, fontBuffer) {
   return wrapSvg({ width, height, fontCss, theme, body });
 }
 
-function pictureTag(name, alt, widthAttr) {
+async function renderHeaderPortfolioCard(config, theme, fontBuffer) {
+  const width = 260;
+  const height = 72;
+  const label = config.headerPortfolio?.label || "PORTFOLIO";
+  const textUsed = `${label}↗`;
+  const fontCss = await createFontFaceCss(fontBuffer, textUsed);
+  const { path: globePath } = getIconSvgPath("vercel");
+
+  const body = `<rect class="sq-anim" x="14" y="14" width="10" height="10" rx="2" fill="${theme.squares[3]}" />
+    <rect class="sq-anim" style="animation-delay:0.08s" x="14" y="28" width="10" height="10" rx="2" fill="${theme.squares[2]}" />
+    <rect class="sq-anim" style="animation-delay:0.16s" x="14" y="42" width="10" height="10" rx="2" fill="${theme.squares[1]}" />
+    <g class="sq-anim" style="animation-delay:0.12s" transform="translate(38, 25) scale(0.9)">
+      <path d="${globePath}" fill="${theme.squares[3]}" />
+    </g>
+    <text class="text-main fade-anim" style="animation-delay:0.2s" x="72" y="42" font-size="16">${escapeXml(
+      label
+    )}</text>
+    <text class="fade-anim" style="animation-delay:0.25s" x="226" y="42" font-size="18" fill="${
+      theme.squares[3]
+    }">↗</text>`;
+
+  return wrapSvg({ width, height, fontCss, theme, body });
+}
+
+function pictureTag(themeName, name, alt, widthAttr) {
   return `<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg" />
-  <img alt="${escapeXml(alt)}" src="profile/cards/${name}-light.svg" width="${widthAttr}" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${themeName}/${name}-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/${themeName}/${name}-light.svg" />
+  <img alt="${escapeXml(alt)}" src="profile/cards/${themeName}/${name}-light.svg" width="${widthAttr}" />
 </picture>`;
 }
 
@@ -750,60 +773,74 @@ async function main() {
 
   await fs.mkdir(CARDS_DIR, { recursive: true });
 
-  const themes = [
-    { name: "light", data: config.themes.light, isDark: false },
-    { name: "dark", data: config.themes.dark, isDark: true }
-  ];
+  const themeNames = config.design?.availableThemes || ["red"];
+  const activeTheme = config.design?.activeTheme || "red";
 
-  for (const t of themes) {
-    await fs.writeFile(
-      path.join(CARDS_DIR, `header-${t.name}.svg`),
-      await renderHeaderCard(config, t.data, t.isDark, avatarGrid, fontBuffer)
-    );
-    await fs.writeFile(
-      path.join(CARDS_DIR, `about-${t.name}.svg`),
-      await renderAboutCard(config, t.data, fontBuffer)
-    );
-    await fs.writeFile(
-      path.join(CARDS_DIR, `stack-${t.name}.svg`),
-      await renderStackCard(config, t.data, fontBuffer)
-    );
-    await fs.writeFile(
-      path.join(CARDS_DIR, `stats-${t.name}.svg`),
-      await renderStatsCard(githubData, t.data, fontBuffer)
-    );
-    await fs.writeFile(
-      path.join(CARDS_DIR, `languages-${t.name}.svg`),
-      await renderLanguagesCard(githubData, t.data, fontBuffer)
-    );
-    await fs.writeFile(
-      path.join(CARDS_DIR, `streak-${t.name}.svg`),
-      await renderStreakCard(githubData, t.data, fontBuffer)
-    );
-    await fs.writeFile(
-      path.join(CARDS_DIR, `projects-heading-${t.name}.svg`),
-      await renderProjectsHeadingCard(t.data, fontBuffer)
-    );
+  for (const themeName of themeNames) {
+    const themePair = config.themes[themeName];
+    if (!themePair) continue;
+    const themeDir = path.join(CARDS_DIR, themeName);
+    await fs.mkdir(themeDir, { recursive: true });
 
-    for (let i = 0; i < config.projects.length; i++) {
+    const modes = [
+      { name: "light", data: themePair.light, isDark: false },
+      { name: "dark", data: themePair.dark, isDark: true }
+    ];
+
+    for (const t of modes) {
       await fs.writeFile(
-        path.join(CARDS_DIR, `project-${i}-${t.name}.svg`),
-        await renderProjectCard(config.projects[i], t.data, fontBuffer)
+        path.join(themeDir, `header-${t.name}.svg`),
+        await renderHeaderCard(config, t.data, t.isDark, avatarGrid, fontBuffer)
+      );
+      await fs.writeFile(
+        path.join(themeDir, `header-portfolio-${t.name}.svg`),
+        await renderHeaderPortfolioCard(config, t.data, fontBuffer)
+      );
+      await fs.writeFile(
+        path.join(themeDir, `about-${t.name}.svg`),
+        await renderAboutCard(config, t.data, fontBuffer)
+      );
+      await fs.writeFile(
+        path.join(themeDir, `stack-${t.name}.svg`),
+        await renderStackCard(config, t.data, fontBuffer)
+      );
+      await fs.writeFile(
+        path.join(themeDir, `stats-${t.name}.svg`),
+        await renderStatsCard(githubData, t.data, fontBuffer)
+      );
+      await fs.writeFile(
+        path.join(themeDir, `languages-${t.name}.svg`),
+        await renderLanguagesCard(githubData, t.data, fontBuffer)
+      );
+      await fs.writeFile(
+        path.join(themeDir, `streak-${t.name}.svg`),
+        await renderStreakCard(githubData, t.data, fontBuffer)
+      );
+      await fs.writeFile(
+        path.join(themeDir, `projects-heading-${t.name}.svg`),
+        await renderProjectsHeadingCard(t.data, fontBuffer)
+      );
+
+      for (let i = 0; i < config.projects.length; i++) {
+        await fs.writeFile(
+          path.join(themeDir, `project-${i}-${t.name}.svg`),
+          await renderProjectCard(config.projects[i], t.data, fontBuffer)
+        );
+      }
+
+      for (const [key, url] of Object.entries(config.links)) {
+        if (!url) continue;
+        await fs.writeFile(
+          path.join(themeDir, `link-${key}-${t.name}.svg`),
+          await renderLinkCard(key, t.data, fontBuffer)
+        );
+      }
+
+      await fs.writeFile(
+        path.join(themeDir, `footer-${t.name}.svg`),
+        await renderFooterCard(t.data, fontBuffer)
       );
     }
-
-    for (const [key, url] of Object.entries(config.links)) {
-      if (!url) continue;
-      await fs.writeFile(
-        path.join(CARDS_DIR, `link-${key}-${t.name}.svg`),
-        await renderLinkCard(key, t.data, fontBuffer)
-      );
-    }
-
-    await fs.writeFile(
-      path.join(CARDS_DIR, `footer-${t.name}.svg`),
-      await renderFooterCard(t.data, fontBuffer)
-    );
   }
 
   // Generate README.md
@@ -814,37 +851,53 @@ async function main() {
     .map(
       ([key, url]) =>
         `<a href="${escapeXml(url)}">${pictureTag(
+          activeTheme,
           `link-${key}`,
           `${key} link`,
-          "19%"
+          "31%"
         )}</a>`
     )
     .join("\n  ");
 
+  const portfolioUrl = config.headerPortfolio?.url || "";
+  const headerSection = portfolioUrl
+    ? `<p>
+  ${pictureTag(activeTheme, "header", `${config.headerName} - ${config.role}`, "80%")}
+  <a href="${escapeXml(portfolioUrl)}">${pictureTag(
+        activeTheme,
+        "header-portfolio",
+        "Portfolio",
+        "18%"
+      )}</a>
+</p>`
+    : pictureTag(activeTheme, "header", `${config.headerName} - ${config.role}`, "100%");
+
   const readme = `<div align="center">
 
-${pictureTag("header", `${config.headerName} - ${config.role}`, "100%")}
+${headerSection}
 
-${pictureTag("about", "About - Git log", "100%")}
+${pictureTag(activeTheme, "about", "About - Git log", "100%")}
 
-${pictureTag("stack", "Technology Stack", "100%")}
+${pictureTag(activeTheme, "stack", "Technology Stack", "100%")}
 
 <p>
-  ${pictureTag("stats", "GitHub Stats", "49%")}
-  ${pictureTag("languages", "Top Languages", "49%")}
+  ${pictureTag(activeTheme, "stats", "GitHub Stats", "49%")}
+  ${pictureTag(activeTheme, "languages", "Top Languages", "49%")}
 </p>
 
-${pictureTag("streak", "Contribution Streak", "100%")}
+${pictureTag(activeTheme, "streak", "Contribution Streak", "100%")}
 
-${pictureTag("projects-heading", "Featured Projects", "100%")}
+${pictureTag(activeTheme, "projects-heading", "Featured Projects", "100%")}
 
 <p>
   <a href="${escapeXml(config.projects[0].url)}">${pictureTag(
+    activeTheme,
     "project-0",
     config.projects[0].name,
     "49%"
   )}</a>
   <a href="${escapeXml(config.projects[1].url)}">${pictureTag(
+    activeTheme,
     "project-1",
     config.projects[1].name,
     "49%"
@@ -853,11 +906,13 @@ ${pictureTag("projects-heading", "Featured Projects", "100%")}
 
 <p>
   <a href="${escapeXml(config.projects[2].url)}">${pictureTag(
+    activeTheme,
     "project-2",
     config.projects[2].name,
     "49%"
   )}</a>
   <a href="${escapeXml(config.projects[3].url)}">${pictureTag(
+    activeTheme,
     "project-3",
     config.projects[3].name,
     "49%"
@@ -868,7 +923,7 @@ ${pictureTag("projects-heading", "Featured Projects", "100%")}
   ${linksHtml}
 </p>
 
-${pictureTag("footer", "git push origin main - Everything up-to-date", "100%")}
+${pictureTag(activeTheme, "footer", "git push origin main - Everything up-to-date", "100%")}
 
 </div>
 `;

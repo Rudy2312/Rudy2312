@@ -16,12 +16,17 @@
         top: 0;
         z-index: 10;
         display: flex;
+        flex-wrap: wrap;
         justify-content: center;
-        gap: 12px;
+        gap: 10px;
         padding: 12px;
-        background: rgba(13, 17, 23, 0.9);
+        background: rgba(13, 17, 23, 0.92);
         backdrop-filter: blur(8px);
         border-bottom: 1px solid #30363d;
+      }
+      .group {
+        display: flex;
+        gap: 6px;
       }
       button {
         padding: 6px 14px;
@@ -48,34 +53,49 @@
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
+        align-items: center;
         gap: 14px;
       }
       .full { width: 100%; }
+      .header-main { width: calc(81% - 7px); }
+      .header-btn { width: calc(19% - 7px); }
       .half { width: calc(50% - 7px); }
-      .quarter { width: calc(25% - 11px); }
+      .third { width: calc(33.33% - 10px); }
       @media (max-width: 640px) {
-        .half, .quarter { width: 100%; }
+        .header-main, .header-btn, .half, .third { width: 100%; }
       }
       img { display: block; width: 100%; height: auto; }
     </style>
   </head>
   <body>
     <div class="toolbar">
-      <button id="btn-dark" class="active" onclick="setTheme('dark')">Dark Mode</button>
-      <button id="btn-light" onclick="setTheme('light')">Light Mode</button>
+      <div class="group">
+        <button id="mode-dark" class="active" onclick="setMode('dark')">Dark</button>
+        <button id="mode-light" onclick="setMode('light')">Light</button>
+      </div>
+      <div class="group">
+        <button id="theme-red" class="active" onclick="setTheme('red')">Red</button>
+        <button id="theme-yellow" onclick="setTheme('yellow')">Yellow</button>
+        <button id="theme-green" onclick="setTheme('green')">Green</button>
+        <button id="theme-blue" onclick="setTheme('blue')">Blue</button>
+      </div>
     </div>
     <main class="container" id="cards"></main>
     <script>
+      let currentMode = "dark";
+      let currentTheme = "red";
       function card(name, cls) {
-        return `<img class="${cls}" src="cards/${name}-${currentTheme}.svg" alt="${name}" />`;
+        return `<img class="${cls}" src="cards/${currentTheme}/${name}-${currentMode}.svg" alt="${name}" />`;
       }
-      let currentTheme = "dark";
       function render() {
-        document.body.style.background = currentTheme === "dark" ? "#0d1117" : "#ffffff";
-        document.getElementById("btn-dark").classList.toggle("active", currentTheme === "dark");
-        document.getElementById("btn-light").classList.toggle("active", currentTheme === "light");
+        document.body.style.background = currentMode === "dark" ? "#0d1117" : "#ffffff";
+        document.getElementById("mode-dark").classList.toggle("active", currentMode === "dark");
+        document.getElementById("mode-light").classList.toggle("active", currentMode === "light");
+        for (const t of ["red", "yellow", "green", "blue"]) {
+          document.getElementById(`theme-${t}`).classList.toggle("active", currentTheme === t);
+        }
         document.getElementById("cards").innerHTML = `
-          ${card("header", "full")}
+          <div class="row">${card("header", "header-main")}${card("header-portfolio", "header-btn")}</div>
           ${card("about", "full")}
           ${card("stack", "full")}
           <div class="row">${card("stats", "half")}${card("languages", "half")}</div>
@@ -83,10 +103,11 @@
           ${card("projects-heading", "full")}
           <div class="row">${card("project-0", "half")}${card("project-1", "half")}</div>
           <div class="row">${card("project-2", "half")}${card("project-3", "half")}</div>
-          <div class="row" style="justify-content:center;">${card("link-github", "quarter")}</div>
+          <div class="row">${card("link-linkedin", "third")}${card("link-discord", "third")}${card("link-email", "third")}</div>
           ${card("footer", "full")}
         `;
       }
+      function setMode(m) { currentMode = m; render(); }
       function setTheme(t) { currentTheme = t; render(); }
       render();
     </script>

@@ -142,38 +142,87 @@
     }
   ],
   "links": {
-    "github": "https://github.com/Rudy2312",
     "linkedin": "https://www.linkedin.com/in/rudraksh-kumawat-a363363b5/",
-    "portfolio": "https://portfolio-ruby-mu-g8am9zvlq4.vercel.app/",
     "discord": "https://discord.com/users/1137045225831931935",
     "email": "mailto:rudrakshkumawat546@gmail.com"
   },
+  "headerPortfolio": {
+    "label": "PORTFOLIO",
+    "url": "https://portfolio-ruby-mu-g8am9zvlq4.vercel.app/"
+  },
+  "design": {
+    "activeTheme": "red",
+    "availableThemes": [
+      "red",
+      "yellow",
+      "green",
+      "blue"
+    ]
+  },
   "themes": {
-    "light": {
-      "card": "#FBF3EC",
-      "border": "#EAD3CC",
-      "text": "#1E0B0C",
-      "secondaryText": "#7A5E5A",
-      "squares": [
-        "#F1E2DD",
-        "#F7C6BF",
-        "#F08A80",
-        "#E1141A",
-        "#9A0B10"
-      ]
+    "red": {
+      "light": {
+        "card": "#FBF3EC",
+        "border": "#EAD3CC",
+        "text": "#1E0B0C",
+        "secondaryText": "#7A5E5A",
+        "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+      },
+      "dark": {
+        "card": "#140A0B",
+        "border": "#2E1A1C",
+        "text": "#FBF3EC",
+        "secondaryText": "#A98F8B",
+        "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+      }
     },
-    "dark": {
-      "card": "#140A0B",
-      "border": "#2E1A1C",
-      "text": "#FBF3EC",
-      "secondaryText": "#A98F8B",
-      "squares": [
-        "#24100F",
-        "#5A0D12",
-        "#9A1218",
-        "#E1141A",
-        "#FF5A5E"
-      ]
+    "yellow": {
+      "light": {
+        "card": "#FDF9EE",
+        "border": "#EDE0BE",
+        "text": "#1F1707",
+        "secondaryText": "#756542",
+        "squares": ["#F4ECDA", "#F7DFA0", "#ECC25C", "#E0A526", "#9E6D0B"]
+      },
+      "dark": {
+        "card": "#151108",
+        "border": "#2F2614",
+        "text": "#FDF9EE",
+        "secondaryText": "#A99B7B",
+        "squares": ["#241C0C", "#543F12", "#96701A", "#E0A526", "#F5C451"]
+      }
+    },
+    "green": {
+      "light": {
+        "card": "#F2F9F5",
+        "border": "#CDE4D6",
+        "text": "#0B1E14",
+        "secondaryText": "#50705E",
+        "squares": ["#E1EFE7", "#B8DFC8", "#6CC093", "#23865A", "#145739"]
+      },
+      "dark": {
+        "card": "#0A140E",
+        "border": "#1B2E22",
+        "text": "#F2F9F5",
+        "secondaryText": "#89A694",
+        "squares": ["#102418", "#174B2F", "#1F7449", "#23865A", "#48C78E"]
+      }
+    },
+    "blue": {
+      "light": {
+        "card": "#F2F6FC",
+        "border": "#CEDCF0",
+        "text": "#0C1829",
+        "secondaryText": "#536987",
+        "squares": ["#E2EAF6", "#B7D0F2", "#75A6E8", "#3478D4", "#1C4B8C"]
+      },
+      "dark": {
+        "card": "#0A101A",
+        "border": "#1C293D",
+        "text": "#F2F6FC",
+        "secondaryText": "#8B9EB8",
+        "squares": ["#111E30", "#193A66", "#25589E", "#3478D4", "#65A5FF"]
+      }
     }
   },
   "animation": {
