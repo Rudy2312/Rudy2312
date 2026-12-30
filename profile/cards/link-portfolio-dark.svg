@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="110" viewBox="0 0 280 110" fill="none">
+  <style>
+    @font-face {
+  font-family: 'JetBrains Mono';
+  src: url(data:font/woff2;base64,d09GMgABAAAAAAYgABAAAAAADAQAAAXFAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiIbHhxaBmA/U1RBVF4AdBEICoswiTALLgABNgIkA1gEIAWEPgcgDAcbugkjEeZsywrZPw9sY2rDZ0IZrlL+sjAuxo8S65c2xYQHMKHgQlg2zd3pw+Cfsqnv75400u2d5ZABQwwGhlZq5XCfSdMg1ExVih5oqE6bQk4uLrgRZl1o6hDVAdDv/IJexK/ofwD61QHw/+/n6r8TbwvFPPSdpbXsd6Jvqpg0MU0kSvUsmvBG1NcXIiFBJCU0bHMNLi0qB/5jTYWAAAAwWIQQFouIEEcI8CmgAO3ee7iEGB7AfwEI8FnNTszA3dN7Gkf6yABUcvLQ9PyvZeGCi9TT39xDDBASHodYI4rZvd8zFTqvzcSkTQVwCNerjpXaDgbi+LbiHzq4E3gwnRH7599r7B8VT0eXv70DM9d8hOlEECKGAaZigdmY8faOEQGdI409SiDmkkUUizDKBECABYw8nQdzBzDVWaoDPaIjYYmJuNSj4a9lYvGYzgaO00YnPfQzxMh/wXSWA5XJ99Fp22wJHNtkg/UJGOHINywBQBYAi4Fc0F0wdUAOMBUAMIo/Cr93SjYxuMUACuNT/cTkjKwpv9MClz89mJUVxPMLFCydHnETb96QfP3a942V294p9VaVOevLTX7nHH76BuhV49SRDo2kCNNv32qol7zrHI2GdyR5R+JTomWuTzk//RqSb1zE4UpSfQ3wu9ImXEC0A3HEyeQqPMs1HMuYAeXpG0rdx4vukrzj5CIlKneew6n81bs1EYl3C1Gul5SEZBHn+u7kV2aqPFBIiSYOOSlUoHbXghc103rK3KUnsiz9uMCvnhaUuPmpd+7dVP9aWBm2qtpVTNseCQ4YkFGe7boDfIWkrWZcpaPjag/zDJ7klG2jA3JW1d678KTk0tJ9q9MPvYhOt+8t7zSRb+x5gFPNL7+SLkxmw6HMzqmRq4unr1bTrFZHM+rV4PX2XWiXDTbXsLvR7oLYPNsH9GE7aEN35xxBoS9uIjCxnBGIqLLvxoNS9CPaOScRKIrAbRWYFa7BMYsawx0dC1wLMesE2KiG0LDGEFfVKhzIKIORws5AWq6hq85Y1+HttXCNWVBHqpQGymAFfqahliK2oq1bjVtfo9eEXrMBgaIowolJ7dCAS22sTJCOko4NN0CpfQJep2HrtAYtkhpMUv/ICcrNATk29dwgUIUeaO+vde+bMnXRHgTM5rffllVZi7U4pTKwjN4YBBV2dxWB2yurLFAHJ9fUn71cjwAnCndiUsvQRC1JanUEo8IkKoSu1njupBjNNd65FuMeP9qO6WUWFwa27KpZzjnmFN8U/zpj3AckUV2jTVH1xpohuV43PcPoGH3RptvG0LWzkCT4T8HlshqpvhM4+12MY/QoUBxF+1XKAC3PD7y/IHQ/qq0sgnkSTYe8zEPTyoBXRTca6ltzNBMGfiG4HLowtdd442HnwOxnoVkq7VBD2lLHt5eeKyMk5R9lsk/l4lJirr2kkc9Y8a4JfnejltZJi0qofbbSRiHTpVdUNJuK9HogBij0TCcSd82eW0wWymg9uLq/QN05xUsxSr9PRZ1P4md2jbUc5ueLFnGb8/IRl4vy85pB8FwQCkSZllD4Px4o7VkUEgX4awSYtaFHNnkCtgTN/0gb8gn49OzAFn7Ryyd/fiqHi8zokAGKmQYAwb89bSoGBIMrfVjs92cFdwKjAWbQWLYl8jmMBHmiaRqwQHObEmTBbfpNUoDvArK4QIwrRPecbDGAI23PlhcH7vADalHAZ7Uhg6dqy2Yuqj0W06aOkMdhVZSFzDQTBGRt8CgySnRx/WbOxAdO0k8vjfRxgBEa6aGTZsr55wn4/ONqPOPwMY5A/9j6kf0jS5DHN77XMabdM2ZsYOi7OJWllRUVy1MczQpn4YKTpa7B1bsvrqx8x7nEyFGTx9zRf1ZSHlU4rQ3wrOLMFzWNGdntcS29CI4f5x85ZhIRUyIuHjVWVVbmCwwOH+8sdb37dmU77LTsvp2SEN++/55KgIbe0PD8U95yAAA=) format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+    * { font-family: 'JetBrains Mono', monospace; }
+    .card-bg { fill: #140A0B; stroke: #2E1A1C; stroke-width: 1.5; }
+    .text-main { fill: #FBF3EC; }
+    .text-sec { fill: #A98F8B; }
+    @keyframes popLoop {
+      0%, 4% { opacity: 0; transform: scale(0.6); }
+      14%, 82% { opacity: 1; transform: scale(1); }
+      92%, 100% { opacity: 0; transform: scale(0.6); }
+    }
+    @keyframes fadeLoop {
+      0%, 5% { opacity: 0; }
+      15%, 82% { opacity: 1; }
+      92%, 100% { opacity: 0; }
+    }
+    .sq-anim {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: popLoop 12s ease-in-out infinite;
+    }
+    .fade-anim {
+      animation: fadeLoop 12s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sq-anim, .fade-anim {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+    
+  </style>
+  <rect class="card-bg" x="1" y="1" width="278" height="108" rx="12" />
+  <g class="sq-anim" transform="translate(36, 39) scale(1.3)">
+      <path d="m12 1.608 12 20.784H0Z" fill="#E1141A" />
+    </g>
+    <text class="text-main" x="92" y="61" font-size="18">Portfolio</text>
+</svg>

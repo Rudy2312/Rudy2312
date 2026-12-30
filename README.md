@@ -73,7 +73,27 @@
   <a href="https://github.com/Rudy2312"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-github-light.svg" />
-  <img alt="github link" src="profile/cards/link-github-light.svg" width="23%" />
+  <img alt="github link" src="profile/cards/link-github-light.svg" width="19%" />
+</picture></a>
+  <a href="https://www.linkedin.com/in/rudraksh-kumawat-a363363b5/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-linkedin-light.svg" />
+  <img alt="linkedin link" src="profile/cards/link-linkedin-light.svg" width="19%" />
+</picture></a>
+  <a href="https://portfolio-ruby-mu-g8am9zvlq4.vercel.app/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-portfolio-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-portfolio-light.svg" />
+  <img alt="portfolio link" src="profile/cards/link-portfolio-light.svg" width="19%" />
+</picture></a>
+  <a href="https://discord.com/users/1137045225831931935"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-discord-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-discord-light.svg" />
+  <img alt="discord link" src="profile/cards/link-discord-light.svg" width="19%" />
+</picture></a>
+  <a href="mailto:rudrakshkumawat546@gmail.com"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-email-light.svg" />
+  <img alt="email link" src="profile/cards/link-email-light.svg" width="19%" />
 </picture></a>
 </p>
 

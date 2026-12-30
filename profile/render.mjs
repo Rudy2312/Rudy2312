@@ -666,16 +666,18 @@ async function renderLinkCard(key, theme, fontBuffer) {
   const width = 280;
   const height = 110;
   const labels = {
-    instagram: "Instagram",
     github: "GitHub",
     linkedin: "LinkedIn",
+    portfolio: "Portfolio",
+    discord: "Discord",
     email: "Email"
   };
   const slugs = {
-    instagram: "instagram",
     github: "github",
     linkedin: "linkedin",
-    email: "maildotru"
+    portfolio: "vercel",
+    discord: "discord",
+    email: "gmail"
   };
 
   const label = labels[key] || key;
@@ -814,7 +816,7 @@ async function main() {
         `<a href="${escapeXml(url)}">${pictureTag(
           `link-${key}`,
           `${key} link`,
-          "23%"
+          "19%"
         )}</a>`
     )
     .join("\n  ");
