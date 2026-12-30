@@ -9,7 +9,8 @@
     "render": "node profile/render.mjs",
     "build": "node profile/fetch.mjs && node profile/render.mjs",
     "check:config": "node -e \"JSON.parse(require('fs').readFileSync('profile/config.json','utf8'))\"",
-    "check:syntax": "node --check profile/fetch.mjs && node --check profile/render.mjs"
+    "check:syntax": "node --check profile/fetch.mjs && node --check profile/render.mjs && node --check profile/streaks.mjs",
+    "test:streak": "node --test profile/streaks.test.mjs"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "6.0.1",

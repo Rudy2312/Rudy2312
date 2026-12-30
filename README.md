@@ -1,17 +1,48 @@
 <div align="center">
 
-<p>
-  <picture>
+<table>
+  <tr>
+    <td width="74%" valign="middle">
+      <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/red/header-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/red/header-light.svg" />
-  <img alt="RUDY - Computer Science undergraduate building web experiences and exploring AI/ML and Cybersecurity." src="profile/cards/red/header-light.svg" width="80%" />
+  <img alt="RUDY - Computer Science undergraduate building web experiences and exploring AI/ML and Cybersecurity." src="profile/cards/red/header-light.svg" width="100%" />
 </picture>
-  <a href="https://portfolio-ruby-mu-g8am9zvlq4.vercel.app/"><picture>
+    </td>
+    <td width="25%" valign="middle">
+      <a href="https://portfolio-ruby-mu-g8am9zvlq4.vercel.app/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/red/header-portfolio-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/red/header-portfolio-light.svg" />
-  <img alt="Portfolio" src="profile/cards/red/header-portfolio-light.svg" width="18%" />
+  <img alt="Portfolio - Explore My Work" src="profile/cards/red/header-portfolio-light.svg" width="100%" />
+</picture></a>
+    </td>
+  </tr>
+</table>
+
+<h3>THEME STUDIO</h3>
+<p>
+  <a href="profile/cards/red/header-light.svg"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/red/theme-option-red-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/red/theme-option-red-light.svg" />
+  <img alt="RED theme preview" src="profile/cards/red/theme-option-red-light.svg" width="23%" />
+</picture></a>
+  <a href="profile/cards/yellow/header-light.svg"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/red/theme-option-yellow-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/red/theme-option-yellow-light.svg" />
+  <img alt="YELLOW theme preview" src="profile/cards/red/theme-option-yellow-light.svg" width="23%" />
+</picture></a>
+  <a href="profile/cards/green/header-light.svg"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/red/theme-option-green-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/red/theme-option-green-light.svg" />
+  <img alt="GREEN theme preview" src="profile/cards/red/theme-option-green-light.svg" width="23%" />
+</picture></a>
+  <a href="profile/cards/blue/header-light.svg"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/red/theme-option-blue-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/red/theme-option-blue-light.svg" />
+  <img alt="BLUE theme preview" src="profile/cards/red/theme-option-blue-light.svg" width="23%" />
 </picture></a>
 </p>
+<p><sub>To change your live profile theme, edit design.activeTheme in profile/config.json to red, yellow, green, or blue. Run npm run render and push the updated files.</sub></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/red/about-dark.svg" />

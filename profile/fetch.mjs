@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { computeStreaks } from "./streaks.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
@@ -101,70 +102,6 @@ async function graphqlRequest(token, query, variables) {
   return json.data;
 }
 
-function computeStreaks(days) {
-  if (!Array.isArray(days) || days.length === 0) {
-    return {
-      currentStreak: 0,
-      currentStreakStart: null,
-      currentStreakEnd: null,
-      longestStreak: 0,
-      longestStreakStart: null,
-      longestStreakEnd: null
-    };
-  }
-
-  let longestStreak = 0;
-  let longestStreakStart = null;
-  let longestStreakEnd = null;
-
-  let runLength = 0;
-  let runStart = null;
-
-  for (const day of days) {
-    if (day.contributionCount > 0) {
-      if (runLength === 0) {
-        runStart = day.date;
-      }
-      runLength += 1;
-      if (runLength >= longestStreak) {
-        longestStreak = runLength;
-        longestStreakStart = runStart;
-        longestStreakEnd = day.date;
-      }
-    } else {
-      runLength = 0;
-      runStart = null;
-    }
-  }
-
-  // Current streak: count backwards from the latest day (allowing today to be 0 if yesterday was active)
-  let currentStreak = 0;
-  let currentStreakStart = null;
-  let currentStreakEnd = null;
-
-  let idx = days.length - 1;
-  if (idx >= 0 && days[idx].contributionCount === 0) {
-    idx -= 1;
-  }
-
-  if (idx >= 0 && days[idx].contributionCount > 0) {
-    currentStreakEnd = days[idx].date;
-    while (idx >= 0 && days[idx].contributionCount > 0) {
-      currentStreak += 1;
-      currentStreakStart = days[idx].date;
-      idx -= 1;
-    }
-  }
-
-  return {
-    currentStreak,
-    currentStreakStart,
-    currentStreakEnd,
-    longestStreak,
-    longestStreakStart,
-    longestStreakEnd
-  };
-}
 
 async function main() {
   const token = process.env.GITHUB_TOKEN?.trim();

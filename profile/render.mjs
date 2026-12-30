@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import * as simpleIcons from "simple-icons";
 import subsetFont from "subset-font";
+import { computeStreaks, formatDaysLabel } from "./streaks.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
@@ -539,10 +540,12 @@ async function renderStreakCard(githubData, theme, fontBuffer) {
   const width = 1280;
   const height = 310;
   const cal = githubData.calendar;
-  const streaks = cal.streaks;
+  const weeks = cal.weeks || [];
+  const allDays = weeks.flatMap((w) => w.contributionDays || []);
+  const streaks = computeStreaks(allDays);
 
   let textUsed =
-    "CONTRIBUTION STREAK Total Current Longest Sample data days";
+    "CONTRIBUTION STREAK Total Contributions Current Longest Sample data day days Less More to - ()";
   let body = `<text class="text-sec" x="44" y="44" font-size="14">CONTRIBUTION STREAK</text>`;
   if (githubData.isSample) {
     body += `<text class="text-sec" x="1236" y="44" font-size="12" text-anchor="end">Sample data</text>`;
@@ -556,12 +559,13 @@ async function renderStreakCard(githubData, theme, fontBuffer) {
     FOURTH_QUARTILE: 4
   };
 
-  const sq = 13;
-  const gap = 3;
+  const numWeeks = Math.max(1, weeks.length);
+  const colStep = Math.floor(820 / numWeeks);
+  const sq = Math.max(10, Math.min(13, colStep - 3));
   const startX = 44;
   const startY = 76;
 
-  (cal.weeks || []).slice(-52).forEach((week, wIdx) => {
+  weeks.forEach((week, wIdx) => {
     (week.contributionDays || []).forEach((day, dIdx) => {
       const inLongest =
         streaks.longestStreakStart &&
@@ -573,25 +577,40 @@ async function renderStreakCard(githubData, theme, fontBuffer) {
         ? (0.4 + wIdx * 0.02).toFixed(2)
         : (wIdx * 0.01).toFixed(2);
       body += `<rect class="sq-anim" style="animation-delay:${delay}s" x="${
-        startX + wIdx * (sq + gap)
+        startX + wIdx * colStep
       }" y="${
-        startY + dIdx * (sq + gap)
+        startY + dIdx * (sq + 3)
       }" width="${sq}" height="${sq}" rx="2" fill="${fill}" />`;
     });
   });
 
-  const statsX = 910;
+  // Subtle contribution legend
+  const legendY = startY + 7 * (sq + 3) + 18;
+  body += `<text class="text-sec" x="44" y="${legendY + 10}" font-size="11">Less</text>`;
+  theme.squares.forEach((c, idx) => {
+    body += `<rect x="${80 + idx * 16}" y="${legendY}" width="12" height="12" rx="2" fill="${c}" />`;
+  });
+  body += `<text class="text-sec" x="166" y="${legendY + 10}" font-size="11">More</text>`;
+
+  const statsX = 900;
+  const currentDates =
+    streaks.currentStreakStart && streaks.currentStreakEnd
+      ? ` (${streaks.currentStreakStart} to ${streaks.currentStreakEnd})`
+      : "";
+  const longestDates =
+    streaks.longestStreakStart && streaks.longestStreakEnd
+      ? ` (${streaks.longestStreakStart} to ${streaks.longestStreakEnd})`
+      : "";
+
   const rows = [
     { label: "Total Contributions", value: `${cal.totalContributions}` },
     {
       label: "Current Streak",
-      value: `${streaks.currentStreak} days`
+      value: `${formatDaysLabel(streaks.currentStreak)}${currentDates}`
     },
     {
       label: "Longest Streak",
-      value: `${streaks.longestStreak} days (${streaks.longestStreakStart || "-"} to ${
-        streaks.longestStreakEnd || "-"
-      })`
+      value: `${formatDaysLabel(streaks.longestStreak)}${longestDates}`
     }
   ];
 
@@ -716,27 +735,74 @@ async function renderFooterCard(theme, fontBuffer) {
 }
 
 async function renderHeaderPortfolioCard(config, theme, fontBuffer) {
-  const width = 260;
-  const height = 72;
+  const width = 360;
+  const height = 360;
   const label = config.headerPortfolio?.label || "PORTFOLIO";
-  const textUsed = `${label}↗`;
+  const subtitle = "EXPLORE MY WORK";
+  const cta = "VISIT SITE";
+  const textUsed = `${label}${subtitle}${cta}↗`;
   const fontCss = await createFontFaceCss(fontBuffer, textUsed);
   const { path: globePath } = getIconSvgPath("vercel");
 
-  const body = `<rect class="sq-anim" x="14" y="14" width="10" height="10" rx="2" fill="${theme.squares[3]}" />
-    <rect class="sq-anim" style="animation-delay:0.08s" x="14" y="28" width="10" height="10" rx="2" fill="${theme.squares[2]}" />
-    <rect class="sq-anim" style="animation-delay:0.16s" x="14" y="42" width="10" height="10" rx="2" fill="${theme.squares[1]}" />
-    <g class="sq-anim" style="animation-delay:0.12s" transform="translate(38, 25) scale(0.9)">
+  // Decorative 4x4 contribution-style square grid in top-right
+  let decoSquares = "";
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      const shade = theme.squares[Math.min(4, (r + c) % 5)];
+      const delay = ((r + c) * 0.08).toFixed(2);
+      decoSquares += `<rect class="sq-anim" style="animation-delay:${delay}s" x="${
+        268 + c * 20
+      }" y="${34 + r * 20}" width="14" height="14" rx="3" fill="${shade}" />`;
+    }
+  }
+
+  const body = `${decoSquares}
+    <g class="sq-anim" style="animation-delay:0.1s" transform="translate(36, 44) scale(2.2)">
       <path d="${globePath}" fill="${theme.squares[3]}" />
     </g>
-    <text class="text-main fade-anim" style="animation-delay:0.2s" x="72" y="42" font-size="16">${escapeXml(
+    <text class="text-main fade-anim" style="animation-delay:0.2s" x="36" y="188" font-size="30">${escapeXml(
       label
     )}</text>
-    <text class="fade-anim" style="animation-delay:0.25s" x="226" y="42" font-size="18" fill="${
-      theme.squares[3]
-    }">↗</text>`;
+    <text class="text-sec fade-anim" style="animation-delay:0.28s" x="36" y="224" font-size="14">${subtitle}</text>
+    <g class="sq-anim" style="animation-delay:0.35s">
+      <rect x="36" y="268" width="288" height="52" rx="8" fill="${
+        theme.squares[0]
+      }" stroke="${theme.squares[3]}" stroke-width="1.5" />
+      <text class="text-main" x="58" y="300" font-size="15">${cta}</text>
+      <text x="292" y="301" font-size="20" fill="${
+        theme.squares[3]
+      }">↗</text>
+    </g>`;
 
   return wrapSvg({ width, height, fontCss, theme, body });
+}
+
+async function renderThemeOptionCard(optionName, optionTheme, cardTheme, fontBuffer) {
+  const width = 300;
+  const height = 136;
+  const title = optionName.toUpperCase();
+  const accent = optionTheme.squares[3];
+  const textUsed = `${title}${accent}THEME`;
+  const fontCss = await createFontFaceCss(fontBuffer, textUsed);
+
+  let swatches = "";
+  optionTheme.squares.forEach((sqColor, idx) => {
+    const delay = (idx * 0.07).toFixed(2);
+    swatches += `<rect class="sq-anim" style="animation-delay:${delay}s" x="${
+      24 + idx * 34
+    }" y="76" width="26" height="26" rx="5" fill="${sqColor}" stroke="${
+      cardTheme.border
+    }" stroke-width="1" />`;
+  });
+
+  const body = `<rect class="sq-anim" x="24" y="26" width="14" height="14" rx="3" fill="${accent}" />
+    <text class="text-main" x="48" y="38" font-size="16">${escapeXml(title)}</text>
+    <text class="text-sec" x="276" y="38" font-size="12" text-anchor="end">${escapeXml(
+      accent
+    )}</text>
+    ${swatches}`;
+
+  return wrapSvg({ width, height, fontCss, theme: cardTheme, body });
 }
 
 function pictureTag(themeName, name, alt, widthAttr) {
@@ -840,6 +906,20 @@ async function main() {
         path.join(themeDir, `footer-${t.name}.svg`),
         await renderFooterCard(t.data, fontBuffer)
       );
+
+      for (const optionName of themeNames) {
+        const optionPair = config.themes[optionName];
+        if (!optionPair) continue;
+        await fs.writeFile(
+          path.join(themeDir, `theme-option-${optionName}-${t.name}.svg`),
+          await renderThemeOptionCard(
+            optionName,
+            optionPair[t.name],
+            t.data,
+            fontBuffer
+          )
+        );
+      }
     }
   }
 
@@ -861,20 +941,44 @@ async function main() {
 
   const portfolioUrl = config.headerPortfolio?.url || "";
   const headerSection = portfolioUrl
-    ? `<p>
-  ${pictureTag(activeTheme, "header", `${config.headerName} - ${config.role}`, "80%")}
-  <a href="${escapeXml(portfolioUrl)}">${pictureTag(
+    ? `<table>
+  <tr>
+    <td width="74%" valign="middle">
+      ${pictureTag(activeTheme, "header", `${config.headerName} - ${config.role}`, "100%")}
+    </td>
+    <td width="25%" valign="middle">
+      <a href="${escapeXml(portfolioUrl)}">${pictureTag(
         activeTheme,
         "header-portfolio",
-        "Portfolio",
-        "18%"
+        "Portfolio - Explore My Work",
+        "100%"
       )}</a>
-</p>`
+    </td>
+  </tr>
+</table>`
     : pictureTag(activeTheme, "header", `${config.headerName} - ${config.role}`, "100%");
+
+  const themeStudioCards = themeNames
+    .map(
+      (tName) =>
+        `<a href="profile/cards/${tName}/header-light.svg">${pictureTag(
+          activeTheme,
+          `theme-option-${tName}`,
+          `${tName.toUpperCase()} theme preview`,
+          "23%"
+        )}</a>`
+    )
+    .join("\n  ");
 
   const readme = `<div align="center">
 
 ${headerSection}
+
+<h3>THEME STUDIO</h3>
+<p>
+  ${themeStudioCards}
+</p>
+<p><sub>To change your live profile theme, edit design.activeTheme in profile/config.json to red, yellow, green, or blue. Run npm run render and push the updated files.</sub></p>
 
 ${pictureTag(activeTheme, "about", "About - Git log", "100%")}
 
