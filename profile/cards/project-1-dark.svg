@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="250" viewBox="0 0 630 250" fill="none">
+  <style>
+    @font-face {
+  font-family: 'JetBrains Mono';
+  src: url(data:font/woff2;base64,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) format('woff2');
+  font-weight: 400;
+  font-style: normal;
+}
+    * { font-family: 'JetBrains Mono', monospace; }
+    .card-bg { fill: #140A0B; stroke: #2E1A1C; stroke-width: 1.5; }
+    .text-main { fill: #FBF3EC; }
+    .text-sec { fill: #A98F8B; }
+    @keyframes popLoop {
+      0%, 4% { opacity: 0; transform: scale(0.6); }
+      14%, 82% { opacity: 1; transform: scale(1); }
+      92%, 100% { opacity: 0; transform: scale(0.6); }
+    }
+    @keyframes fadeLoop {
+      0%, 5% { opacity: 0; }
+      15%, 82% { opacity: 1; }
+      92%, 100% { opacity: 0; }
+    }
+    .sq-anim {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: popLoop 12s ease-in-out infinite;
+    }
+    .fade-anim {
+      animation: fadeLoop 12s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sq-anim, .fade-anim {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+    
+  </style>
+  <rect class="card-bg" x="1" y="1" width="628" height="248" rx="12" />
+  <text class="text-main" x="32" y="48" font-size="18">Portfolio</text><text class="text-sec" x="32" y="86" font-size="14">A dark, experimental creative developer portfolio</text><text class="text-sec" x="32" y="110" font-size="14">featuring responsive layouts, cinematic animations and</text><text class="text-sec" x="32" y="134" font-size="14">interactive scrolling experiences.</text><circle cx="38" cy="196" r="6" fill="#E1141A" /><text class="text-main" x="54" y="201" font-size="13">JavaScript</text><g class="sq-anim" style="animation-delay:0.00s">
+      <rect x="180" y="182" width="60" height="26" rx="5" fill="#24100F" stroke="#2E1A1C" stroke-width="1" />
+      <text class="text-sec" x="210" y="199" font-size="11" text-anchor="middle">React</text>
+    </g><g class="sq-anim" style="animation-delay:0.10s">
+      <rect x="250" y="182" width="52" height="26" rx="5" fill="#24100F" stroke="#2E1A1C" stroke-width="1" />
+      <text class="text-sec" x="276" y="199" font-size="11" text-anchor="middle">GSAP</text>
+    </g><g class="sq-anim" style="animation-delay:0.20s">
+      <rect x="312" y="182" width="92" height="26" rx="5" fill="#24100F" stroke="#2E1A1C" stroke-width="1" />
+      <text class="text-sec" x="358" y="199" font-size="11" text-anchor="middle">Portfolio</text>
+    </g>
+</svg>

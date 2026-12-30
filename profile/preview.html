@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rudy2312 — Profile Cards Preview</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        background: #0d1117;
+        color: #e6edf3;
+      }
+      .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px;
+        background: rgba(13, 17, 23, 0.9);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid #30363d;
+      }
+      button {
+        padding: 6px 14px;
+        border-radius: 6px;
+        border: 1px solid #30363d;
+        background: #21262d;
+        color: #e6edf3;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      button.active {
+        background: #e1141a;
+        border-color: #e1141a;
+      }
+      .container {
+        max-width: 890px;
+        margin: 24px auto;
+        padding: 0 16px 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .full { width: 100%; }
+      .half { width: calc(50% - 7px); }
+      .quarter { width: calc(25% - 11px); }
+      @media (max-width: 640px) {
+        .half, .quarter { width: 100%; }
+      }
+      img { display: block; width: 100%; height: auto; }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <button id="btn-dark" class="active" onclick="setTheme('dark')">Dark Mode</button>
+      <button id="btn-light" onclick="setTheme('light')">Light Mode</button>
+    </div>
+    <main class="container" id="cards"></main>
+    <script>
+      function card(name, cls) {
+        return `<img class="${cls}" src="cards/${name}-${currentTheme}.svg" alt="${name}" />`;
+      }
+      let currentTheme = "dark";
+      function render() {
+        document.body.style.background = currentTheme === "dark" ? "#0d1117" : "#ffffff";
+        document.getElementById("btn-dark").classList.toggle("active", currentTheme === "dark");
+        document.getElementById("btn-light").classList.toggle("active", currentTheme === "light");
+        document.getElementById("cards").innerHTML = `
+          ${card("header", "full")}
+          ${card("about", "full")}
+          ${card("stack", "full")}
+          <div class="row">${card("stats", "half")}${card("languages", "half")}</div>
+          ${card("streak", "full")}
+          ${card("projects-heading", "full")}
+          <div class="row">${card("project-0", "half")}${card("project-1", "half")}</div>
+          <div class="row">${card("project-2", "half")}${card("project-3", "half")}</div>
+          <div class="row" style="justify-content:center;">${card("link-github", "quarter")}</div>
+          ${card("footer", "full")}
+        `;
+      }
+      function setTheme(t) { currentTheme = t; render(); }
+      render();
+    </script>
+  </body>
+</html>

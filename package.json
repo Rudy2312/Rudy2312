@@ -1,0 +1,20 @@
+{
+  "name": "rudy2312-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Animated GitHub profile README generator for Rudy2312",
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "build": "node profile/fetch.mjs && node profile/render.mjs",
+    "check:config": "node -e \"JSON.parse(require('fs').readFileSync('profile/config.json','utf8'))\"",
+    "check:syntax": "node --check profile/fetch.mjs && node --check profile/render.mjs"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "6.0.1",
+    "sharp": "0.35.6",
+    "simple-icons": "16.42.0",
+    "subset-font": "2.10.0"
+  }
+}
