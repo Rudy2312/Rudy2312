@@ -227,9 +227,10 @@ test("19. Proper weekday alignment (Sunday = 0 .. Saturday = 6)", () => {
     ])
   );
   assert.equal(grid.cells[0].weekday, 0);
-  assert.equal(grid.cells[1].weekday, 3);
+  const wed = grid.cells.find((c) => c.date === "2026-12-30");
+  assert.equal(wed.weekday, 3);
   assert.equal(grid.cells[0].weekIndex, 0);
-  assert.equal(grid.cells[1].weekIndex, 0);
+  assert.equal(wed.weekIndex, 0);
 });
 
 test("20. No future dates counted towards current streak", () => {

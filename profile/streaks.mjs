@@ -76,26 +76,37 @@ export function buildCalendarGrid(days) {
   }
 
   const firstDate = normalized[0].date;
+  const lastDate = normalized[normalized.length - 1].date;
   const firstWeekday = getWeekdayUTC(firstDate);
   const gridStartDate = addDaysUTC(firstDate, -firstWeekday);
   const [sy, sm, sd] = gridStartDate.split("-").map(Number);
   const gridStartMs = Date.UTC(sy, sm - 1, sd);
 
+  const byDate = new Map(normalized.map((d) => [d.date, d]));
+  const cells = [];
   let maxWeek = 0;
-  const cells = normalized.map((day) => {
-    const [y, m, d] = day.date.split("-").map(Number);
+  let cursor = firstDate;
+
+  while (cursor <= lastDate) {
+    const existing = byDate.get(cursor);
+    const [y, m, d] = cursor.split("-").map(Number);
     const diffDays = Math.round(
       (Date.UTC(y, m - 1, d) - gridStartMs) / 86400000
     );
     const weekIndex = Math.floor(diffDays / 7);
-    const weekday = getWeekdayUTC(day.date);
+    const weekday = getWeekdayUTC(cursor);
     if (weekIndex > maxWeek) maxWeek = weekIndex;
-    return {
-      ...day,
+
+    cells.push({
+      date: cursor,
+      contributionCount: existing ? existing.contributionCount : 0,
+      contributionLevel: existing ? existing.contributionLevel : "NONE",
       weekIndex,
       weekday
-    };
-  });
+    });
+
+    cursor = addDaysUTC(cursor, 1);
+  }
 
   return {
     numWeeks: maxWeek + 1,
