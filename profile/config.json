@@ -30,22 +30,70 @@
     }
   ],
   "stack": [
-    { "name": "JavaScript", "slug": "javascript" },
-    { "name": "TypeScript", "slug": "typescript" },
-    { "name": "HTML5", "slug": "html5" },
-    { "name": "CSS3", "slug": "css" },
-    { "name": "React", "slug": "react" },
-    { "name": "Next.js", "slug": "nextdotjs" },
-    { "name": "Node.js", "slug": "nodedotjs" },
-    { "name": "Tailwind CSS", "slug": "tailwindcss" },
-    { "name": "Python", "slug": "python" },
-    { "name": "C++", "slug": "cplusplus" },
-    { "name": "Supabase", "slug": "supabase" },
-    { "name": "Git", "slug": "git" },
-    { "name": "GitHub", "slug": "github" },
-    { "name": "Vercel", "slug": "vercel" },
-    { "name": "GSAP", "slug": "greensock" },
-    { "name": "Figma", "slug": "figma" }
+    {
+      "name": "JavaScript",
+      "slug": "javascript"
+    },
+    {
+      "name": "TypeScript",
+      "slug": "typescript"
+    },
+    {
+      "name": "HTML5",
+      "slug": "html5"
+    },
+    {
+      "name": "CSS3",
+      "slug": "css"
+    },
+    {
+      "name": "React",
+      "slug": "react"
+    },
+    {
+      "name": "Next.js",
+      "slug": "nextdotjs"
+    },
+    {
+      "name": "Node.js",
+      "slug": "nodedotjs"
+    },
+    {
+      "name": "Tailwind CSS",
+      "slug": "tailwindcss"
+    },
+    {
+      "name": "Python",
+      "slug": "python"
+    },
+    {
+      "name": "C++",
+      "slug": "cplusplus"
+    },
+    {
+      "name": "Supabase",
+      "slug": "supabase"
+    },
+    {
+      "name": "Git",
+      "slug": "git"
+    },
+    {
+      "name": "GitHub",
+      "slug": "github"
+    },
+    {
+      "name": "Vercel",
+      "slug": "vercel"
+    },
+    {
+      "name": "GSAP",
+      "slug": "greensock"
+    },
+    {
+      "name": "Figma",
+      "slug": "figma"
+    }
   ],
   "projects": [
     {
@@ -53,28 +101,46 @@
       "url": "https://github.com/Rudy2312/Roshani",
       "description": "A responsive digital platform for Roshani Technologies, showcasing engineering courses, technical services, project work and student-facing features.",
       "language": "JavaScript",
-      "tags": ["Web Development", "React", "Vercel"]
+      "tags": [
+        "Web Development",
+        "React",
+        "Vercel"
+      ]
     },
     {
-      "name": "Portfolio",
-      "url": "https://github.com/Rudy2312/Portfolio",
-      "description": "A dark, experimental creative developer portfolio featuring responsive layouts, cinematic animations and interactive scrolling experiences.",
-      "language": "JavaScript",
-      "tags": ["React", "GSAP", "Portfolio"]
+      "name": "Suraksha AI",
+      "url": "https://github.com/Rudy2312/Suraksha-AI-",
+      "description": "A React-based cyber-awareness and senior-safety dashboard prototype featuring scam detection, digital safety education, wellbeing tools, family monitoring, and simulated cybercrime response.&#x20;
+
+Pasted text(3).txt
+","language": "JavaScript",
+      "tags": [
+        "React",
+        "GSAP",
+        "Suraksha"
+      ]
     },
     {
       "name": "AgriVision AI",
       "url": "https://github.com/Rudy2312/AGRIVISION-AI-",
       "description": "An academic agricultural decision-support prototype combining crop advisory, demonstration disease insights, weather information, market estimates and farm mapping.",
       "language": "TypeScript",
-      "tags": ["Next.js", "AgriTech", "Data Visualization"]
+      "tags": [
+        "Next.js",
+        "AgriTech",
+        "Data Visualization"
+      ]
     },
     {
       "name": "Cyber Attack Simulation Dashboard",
       "url": "https://github.com/Rudy2312/Cyber-Attack-Simulation-Dashboard",
       "description": "An educational cyber-defense dashboard with simulated threat feeds, visual analytics and a C++ heuristic-based threat simulation engine.",
       "language": "JavaScript",
-      "tags": ["Cybersecurity", "C++17", "Simulation"]
+      "tags": [
+        "Cybersecurity",
+        "C++17",
+        "Simulation"
+      ]
     }
   ],
   "links": {
@@ -90,14 +156,26 @@
       "border": "#EAD3CC",
       "text": "#1E0B0C",
       "secondaryText": "#7A5E5A",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+      "squares": [
+        "#F1E2DD",
+        "#F7C6BF",
+        "#F08A80",
+        "#E1141A",
+        "#9A0B10"
+      ]
     },
     "dark": {
       "card": "#140A0B",
       "border": "#2E1A1C",
       "text": "#FBF3EC",
       "secondaryText": "#A98F8B",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+      "squares": [
+        "#24100F",
+        "#5A0D12",
+        "#9A1218",
+        "#E1141A",
+        "#FF5A5E"
+      ]
     }
   },
   "animation": {
