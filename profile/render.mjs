@@ -5,7 +5,13 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import * as simpleIcons from "simple-icons";
 import subsetFont from "subset-font";
-import { computeStreaks, formatDaysLabel } from "./streaks.mjs";
+import {
+  buildCalendarGrid,
+  computeStreaks,
+  formatDaysLabel,
+  formatReadableDate,
+  getTodayInTimeZone
+} from "./streaks.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
@@ -542,10 +548,15 @@ async function renderStreakCard(githubData, theme, fontBuffer) {
   const cal = githubData.calendar;
   const weeks = cal.weeks || [];
   const allDays = weeks.flatMap((w) => w.contributionDays || []);
-  const streaks = computeStreaks(allDays);
+  const { numWeeks, cells } = buildCalendarGrid(allDays);
+  const todayIST = getTodayInTimeZone("Asia/Kolkata");
+  const streaks =
+    cal.streaks && cal.streaks.asOfDate === todayIST
+      ? cal.streaks
+      : computeStreaks(allDays);
 
   let textUsed =
-    "CONTRIBUTION STREAK Total Contributions Current Longest Sample data day days Less More to - ()";
+    "CONTRIBUTION STREAK Total Contributions Current Longest Sample data day days Less More –";
   let body = `<text class="text-sec" x="44" y="44" font-size="14">CONTRIBUTION STREAK</text>`;
   if (githubData.isSample) {
     body += `<text class="text-sec" x="1236" y="44" font-size="12" text-anchor="end">Sample data</text>`;
@@ -559,30 +570,29 @@ async function renderStreakCard(githubData, theme, fontBuffer) {
     FOURTH_QUARTILE: 4
   };
 
-  const numWeeks = Math.max(1, weeks.length);
-  const colStep = Math.floor(820 / numWeeks);
+  const safeWeeks = Math.max(1, numWeeks);
+  const colStep = Math.floor(820 / safeWeeks);
   const sq = Math.max(10, Math.min(13, colStep - 3));
   const startX = 44;
   const startY = 76;
 
-  weeks.forEach((week, wIdx) => {
-    (week.contributionDays || []).forEach((day, dIdx) => {
-      const inLongest =
-        streaks.longestStreakStart &&
-        day.date >= streaks.longestStreakStart &&
-        day.date <= streaks.longestStreakEnd;
-      const lvl = levelMap[day.contributionLevel] ?? 0;
-      const fill = inLongest ? theme.squares[4] : theme.squares[lvl];
-      const delay = inLongest
-        ? (0.4 + wIdx * 0.02).toFixed(2)
-        : (wIdx * 0.01).toFixed(2);
-      body += `<rect class="sq-anim" style="animation-delay:${delay}s" x="${
-        startX + wIdx * colStep
-      }" y="${
-        startY + dIdx * (sq + 3)
-      }" width="${sq}" height="${sq}" rx="2" fill="${fill}" />`;
-    });
-  });
+  for (const cell of cells) {
+    const inLongest =
+      cell.contributionCount > 0 &&
+      streaks.longestStreakStart &&
+      cell.date >= streaks.longestStreakStart &&
+      cell.date <= streaks.longestStreakEnd;
+    const lvl = levelMap[cell.contributionLevel] ?? 0;
+    const fill = inLongest ? theme.squares[4] : theme.squares[lvl];
+    const delay = inLongest
+      ? (0.4 + cell.weekIndex * 0.02).toFixed(2)
+      : (cell.weekIndex * 0.01).toFixed(2);
+    body += `<rect class="sq-anim" style="animation-delay:${delay}s" x="${
+      startX + cell.weekIndex * colStep
+    }" y="${
+      startY + cell.weekday * (sq + 3)
+    }" width="${sq}" height="${sq}" rx="2" fill="${fill}" />`;
+  }
 
   // Subtle contribution legend
   const legendY = startY + 7 * (sq + 3) + 18;
@@ -595,34 +605,45 @@ async function renderStreakCard(githubData, theme, fontBuffer) {
   const statsX = 900;
   const currentDates =
     streaks.currentStreakStart && streaks.currentStreakEnd
-      ? ` (${streaks.currentStreakStart} to ${streaks.currentStreakEnd})`
+      ? `${formatReadableDate(streaks.currentStreakStart)} – ${formatReadableDate(
+          streaks.currentStreakEnd
+        )}`
       : "";
   const longestDates =
     streaks.longestStreakStart && streaks.longestStreakEnd
-      ? ` (${streaks.longestStreakStart} to ${streaks.longestStreakEnd})`
+      ? `${formatReadableDate(streaks.longestStreakStart)} – ${formatReadableDate(
+          streaks.longestStreakEnd
+        )}`
       : "";
 
   const rows = [
-    { label: "Total Contributions", value: `${cal.totalContributions}` },
+    { label: "Total Contributions", value: `${cal.totalContributions}`, sub: "" },
     {
       label: "Current Streak",
-      value: `${formatDaysLabel(streaks.currentStreak)}${currentDates}`
+      value: formatDaysLabel(streaks.currentStreak),
+      sub: currentDates
     },
     {
       label: "Longest Streak",
-      value: `${formatDaysLabel(streaks.longestStreak)}${longestDates}`
+      value: formatDaysLabel(streaks.longestStreak),
+      sub: longestDates
     }
   ];
 
   rows.forEach((r, idx) => {
-    const y = 96 + idx * 62;
-    textUsed += r.label + r.value;
+    const y = 92 + idx * 66;
+    textUsed += r.label + r.value + r.sub;
     body += `<text class="text-sec" x="${statsX}" y="${y}" font-size="13">${escapeXml(
       r.label
     )}</text>`;
     body += `<text class="text-main" x="${statsX}" y="${
       y + 24
-    }" font-size="16">${escapeXml(r.value)}</text>`;
+    }" font-size="18">${escapeXml(r.value)}</text>`;
+    if (r.sub) {
+      body += `<text class="text-sec" x="${statsX}" y="${
+        y + 42
+      }" font-size="12">${escapeXml(r.sub)}</text>`;
+    }
   });
 
   const fontCss = await createFontFaceCss(fontBuffer, textUsed);
@@ -958,27 +979,9 @@ async function main() {
 </table>`
     : pictureTag(activeTheme, "header", `${config.headerName} - ${config.role}`, "100%");
 
-  const themeStudioCards = themeNames
-    .map(
-      (tName) =>
-        `<a href="profile/cards/${tName}/header-light.svg">${pictureTag(
-          activeTheme,
-          `theme-option-${tName}`,
-          `${tName.toUpperCase()} theme preview`,
-          "23%"
-        )}</a>`
-    )
-    .join("\n  ");
-
   const readme = `<div align="center">
 
 ${headerSection}
-
-<h3>THEME STUDIO</h3>
-<p>
-  ${themeStudioCards}
-</p>
-<p><sub>To change your live profile theme, edit design.activeTheme in profile/config.json to red, yellow, green, or blue. Run npm run render and push the updated files.</sub></p>
 
 ${pictureTag(activeTheme, "about", "About - Git log", "100%")}
 

@@ -1,3 +1,8 @@
+const MONTHS = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+];
+
 export function isValidDateString(dateStr) {
   if (typeof dateStr !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
     return false;
@@ -17,13 +22,27 @@ export function addDaysUTC(dateStr, deltaDays) {
   return dt.toISOString().slice(0, 10);
 }
 
+export function getWeekdayUTC(dateStr) {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); // 0 = Sun .. 6 = Sat
+}
+
+export function formatReadableDate(dateStr) {
+  if (!isValidDateString(dateStr)) return "";
+  const [y, m, d] = dateStr.split("-").map(Number);
+  return `${String(d).padStart(2, "0")} ${MONTHS[m - 1]} ${y}`;
+}
+
 export function getTodayInTimeZone(timeZone = "Asia/Kolkata") {
-  return new Intl.DateTimeFormat("en-CA", {
+  const parts = new Intl.DateTimeFormat("en-US", {
     timeZone,
     year: "numeric",
     month: "2-digit",
     day: "2-digit"
-  }).format(new Date());
+  }).formatToParts(new Date());
+
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  return `${map.year}-${map.month}-${map.day}`;
 }
 
 export function formatDaysLabel(count) {
@@ -50,6 +69,40 @@ export function normalizeCalendarDays(days) {
   );
 }
 
+export function buildCalendarGrid(days) {
+  const normalized = normalizeCalendarDays(days);
+  if (normalized.length === 0) {
+    return { numWeeks: 0, cells: [] };
+  }
+
+  const firstDate = normalized[0].date;
+  const firstWeekday = getWeekdayUTC(firstDate);
+  const gridStartDate = addDaysUTC(firstDate, -firstWeekday);
+  const [sy, sm, sd] = gridStartDate.split("-").map(Number);
+  const gridStartMs = Date.UTC(sy, sm - 1, sd);
+
+  let maxWeek = 0;
+  const cells = normalized.map((day) => {
+    const [y, m, d] = day.date.split("-").map(Number);
+    const diffDays = Math.round(
+      (Date.UTC(y, m - 1, d) - gridStartMs) / 86400000
+    );
+    const weekIndex = Math.floor(diffDays / 7);
+    const weekday = getWeekdayUTC(day.date);
+    if (weekIndex > maxWeek) maxWeek = weekIndex;
+    return {
+      ...day,
+      weekIndex,
+      weekday
+    };
+  });
+
+  return {
+    numWeeks: maxWeek + 1,
+    cells
+  };
+}
+
 export function computeStreaks(days, options = {}) {
   const timeZone = options.timeZone || "Asia/Kolkata";
   const todayStr =
@@ -60,6 +113,7 @@ export function computeStreaks(days, options = {}) {
   const normalized = normalizeCalendarDays(days);
   if (normalized.length === 0) {
     return {
+      asOfDate: todayStr,
       currentStreak: 0,
       currentStreakStart: null,
       currentStreakEnd: null,
@@ -128,6 +182,7 @@ export function computeStreaks(days, options = {}) {
   }
 
   return {
+    asOfDate: todayStr,
     currentStreak,
     currentStreakStart,
     currentStreakEnd,
